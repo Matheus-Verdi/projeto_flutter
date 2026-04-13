@@ -1,3 +1,3 @@
 # projeto_flutter
 
-A new Flutter project.
+Academico: Matheus Verdi Fogaça
