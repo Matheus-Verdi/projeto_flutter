@@ -43,8 +43,6 @@ class Tile extends StatelessWidget {
 }
 
 class GamePage extends StatelessWidget {
-  GamePage({super.key});
-
   final Game _game = Game();
 
   @override
@@ -58,14 +56,55 @@ class GamePage extends StatelessWidget {
             Row(
               spacing: 5.0,
               children: [
-                for (var letter in guess) Tile(letter.char, letter.type)
-              ]
+                for (var letter in guess) Tile(letter.char, letter.type),
+              ],
             ),
+          GuessInput(
+            onSubmitGuess: (String guess) {
+              // TODO, handle guess
+              print(guess); // Temporary
+            },
+          ),
         ],
       ),
     );
   }
 }
+
+class GuessInput extends StatelessWidget {
+  GuessInput({super.key, required this.onSubmitGuess});
+
+  final void Function(String) onSubmitGuess;
+
+  final TextEditingController _textEditingController = TextEditingController();
+  final FocusNode _focusNode = FocusNode();
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        Expanded(child: Container()),
+        IconButton(
+          padding: EdgeInsets.zero,
+          icon: Icon(Icons.arrow_circle_up),
+          onPressed: () {
+            onSubmitGuess(_textEditingController.text.trim());
+            _textEditingController.clear();
+            _focusNode.requestFocus();
+          },
+        ),
+      ],
+    );
+  }
+}
+
+
+
+
+
+
+
+
 
 
 
